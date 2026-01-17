@@ -22,6 +22,6 @@ def candles_to_dataframe(candles: List[Candle]) -> pd.DataFrame:
     ]
     
     df = pd.DataFrame(data)
-    df.set_index("timestamp", inplace=True) # Usamos la fecha como índice
+    df.set_index("timestamp", inplace=True) 
     return df
   

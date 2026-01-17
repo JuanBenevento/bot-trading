@@ -11,9 +11,9 @@ class BinanceAdapter(MarketDataProvider):
         Si use_testnet=True, usa la red de pruebas (sandbox).
         """
         self.exchange = ccxt.binance({
-            'enableRateLimit': True, # Evita que nos baneen por muchas peticiones
+            'enableRateLimit': True, 
             'options': {
-                'defaultType': 'spot' # Operamos en mercado Spot (contado)
+                'defaultType': 'spot'
             }
         })
         
@@ -28,20 +28,15 @@ class BinanceAdapter(MarketDataProvider):
         symbol = instrument.symbol
         
         try:
-            # 1. Llamada a la API de Binance (Infraestructura pura)
-            # Devuelve una lista de listas: [[timestamp, open, high, low, close, vol], ...]
             ohlcv_data = self.exchange.fetch_ohlcv(symbol, timeframe, limit=limit)
             
             candles = []
             
-            # 2. Mapping (Transformación de Datos Crudos a Dominio)
             for row in ohlcv_data:
                 ts, o, h, l, c, v = row
                 
-                # Convertir timestamp (ms) a datetime
                 dt_object = datetime.fromtimestamp(ts / 1000.0)
                 
-                # Crear la entidad Candle
                 candle = Candle(
                     instrument=instrument,
                     timestamp=dt_object,

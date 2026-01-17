@@ -1,6 +1,5 @@
 import time
 import sys
-# 1. AQUÍ AGREGAMOS TradeOrder
 from src.domain.model import Instrument, SignalType, TradeOrder 
 from src.infrastructure.binance_adapter import BinanceAdapter
 from src.infrastructure.binance_execution import BinanceExecutionAdapter
@@ -45,14 +44,12 @@ def run_artemis():
             print(f"   Precio: ${current_price:,.2f} | RSI: {signal.metadata.get('rsi', 0):.2f}")
             print(f"   Diagnóstico: {signal.type.name}")
 
-            # --- CASO: SEÑAL DE COMPRA ---
             if signal.type == SignalType.BUY:
                 coin_symbol = config.SYMBOL.split('/')[0] 
                 balance_crypto = executor.get_balance(coin_symbol)
                 
                 if (balance_crypto * current_price) < 5.0: 
                     print("✅ Oportunidad detectada. Ejecutando COMPRA...")
-                    # 2. CORREGIDO AQUÍ: Usamos TradeOrder directo
                     order = executor.execute_order(
                         TradeOrder(
                             instrument=instrument,
@@ -62,15 +59,12 @@ def run_artemis():
                     )
                 else:
                     print("✋ Señal de COMPRA ignorada: Ya tienes una posición abierta.")
-
-            # --- CASO: SEÑAL DE VENTA ---
             elif signal.type == SignalType.SELL:
                 coin_symbol = config.SYMBOL.split('/')[0]
                 balance_crypto = executor.get_balance(coin_symbol)
                 
                 if (balance_crypto * current_price) > 5.0:
                     print("✅ Oportunidad detectada. Ejecutando VENTA...")
-                    # 3. CORREGIDO AQUÍ TAMBIÉN
                     order = executor.execute_order(
                         TradeOrder(
                             instrument=instrument,

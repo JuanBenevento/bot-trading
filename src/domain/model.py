@@ -3,10 +3,6 @@ from datetime import datetime
 from enum import Enum, auto
 from typing import Optional
 
-# --- VALUE OBJECTS ---
-# En DDD, un Value Object se define por sus atributos, no por identidad.
-# Si dos instrumentos son "BTC/USDT", son el mismo.
-
 @dataclass(frozen=True)
 class Instrument:
     symbol: str # Ej: "BTC/USDT"
@@ -18,9 +14,6 @@ class SignalType(Enum):
     BUY = auto()
     SELL = auto()
     NEUTRAL = auto()
-
-# --- ENTITIES ---
-# Objetos principales que fluyen por tu sistema
 
 @dataclass(frozen=True)
 class Candle:
@@ -48,9 +41,9 @@ class Signal:
     """
     instrument: Instrument
     type: SignalType
-    strength: float # 0.0 a 1.0 (Qué tan seguro está el bot)
+    strength: float 
     timestamp: datetime
-    metadata: Optional[dict] = None # Para guardar info extra (ej: "RSI estaba en 30")
+    metadata: Optional[dict] = None 
 
 @dataclass
 class TradeOrder:
@@ -59,8 +52,8 @@ class TradeOrder:
     """
     instrument: Instrument
     quantity: float
-    side: SignalType # BUY o SELL
-    price: Optional[float] = None # None significa "A precio de mercado"
+    side: SignalType 
+    price: Optional[float] = None 
     
     def get_value_usdt(self) -> float:
         """Calcula el valor aproximado en dólares"""

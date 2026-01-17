@@ -6,7 +6,6 @@ from src.domain.model import TradeOrder, SignalType
 
 class BinanceExecutionAdapter(ExecutionPort):
     def __init__(self, use_testnet: bool = True):
-        # Cargar variables de entorno (.env)
         load_dotenv()
         
         api_key = os.getenv('BINANCE_API_KEY')
@@ -29,7 +28,6 @@ class BinanceExecutionAdapter(ExecutionPort):
     def get_balance(self, asset: str) -> float:
         try:
             balance = self.exchange.fetch_balance()
-            # 'free' es el dinero disponible para usar
             return float(balance.get(asset, {}).get('free', 0.0))
         except Exception as e:
             print(f"❌ Error obteniendo saldo: {e}")
@@ -43,7 +41,6 @@ class BinanceExecutionAdapter(ExecutionPort):
         print(f"🚀 ENVIANDO ORDEN: {side.upper()} {amount} de {symbol}...")
         
         try:
-            # Enviar orden de mercado (Market Order) - Se ejecuta YA al mejor precio
             response = self.exchange.create_order(
                 symbol=symbol,
                 type='market',
