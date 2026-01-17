@@ -83,6 +83,6 @@ TIMEFRAME: Temporalidad de las velas (ej: "1h")
 RSI_PERIOD: Periodo del indicador (Default: 14)
 
 ⚠️ Disclaimer
-Este software es para fines educativos y de demostración de ingeniería de software. El trading de criptomonedas conlleva un alto riesgo. El autor no se hace responsable de pérdidas financieras derivadas del uso de este código.
+Este software es para fines educativos y de demostración de ingeniería de software.
 
 Autor: Juan Manuel Benevento
